@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A cute interactive date planner website for Orlando, Soweto." />
+  <title>Orlando Soweto Date Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <div class="floating-hearts" aria-hidden="true">
+      <span>♡</span><span>❤</span><span>✦</span><span>♡</span><span>❤</span>
+    </div>
+
+    <section class="phone-card" aria-live="polite">
+      <div class="status-pill">
+        <span class="pulse"></span>
+        Orlando, Soweto edition
+      </div>
+
+      <div class="progress-dots" aria-label="Progress">
+        <button class="dot active" data-step-dot="0" aria-label="Step 1"></button>
+        <button class="dot" data-step-dot="1" aria-label="Step 2"></button>
+        <button class="dot" data-step-dot="2" aria-label="Step 3"></button>
+        <button class="dot" data-step-dot="3" aria-label="Step 4"></button>
+        <button class="dot" data-step-dot="4" aria-label="Step 5"></button>
+      </div>
+
+      <article class="screen active" data-screen="0">
+        <p class="eyebrow">a tiny question</p>
+        <h1>Will you go on a Soweto date with me?</h1>
+        <p class="subtitle">I made this around Orlando and nearby Soweto spots, so the plan can feel local, simple and cute.</p>
+        <div class="hero-sticker" aria-hidden="true">💌</div>
+        <div class="button-row playful-area">
+          <button class="primary-btn" id="yesBtn">Yes, obviously</button>
+          <button class="ghost-btn runaway" id="noBtn">No</button>
+        </div>
+      </article>
+
+      <article class="screen" data-screen="1">
+        <p class="eyebrow">yay!</p>
+        <h2>I'm so glad you said yes.</h2>
+        <p class="subtitle">Now let’s build a real plan using places in Orlando West and nearby Soweto.</p>
+        <div class="celebration-card">
+          <span>🥹</span>
+          <strong>Local date plan unlocked.</strong>
+        </div>
+        <button class="primary-btn full" data-next>Press to continue</button>
+      </article>
+
+      <article class="screen" data-screen="2">
+        <p class="eyebrow">pick a date</p>
+        <h2>Choose the day for our Orlando plan.</h2>
+        <p class="subtitle">Tap a date that works best. We can confirm bookings and opening times before going.</p>
+        <div class="calendar-card">
+          <div class="calendar-head">
+            <button class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button>
+            <strong id="monthLabel">Month</strong>
+            <button class="icon-btn" id="nextMonth" aria-label="Next month">›</button>
+          </div>
+          <div class="weekday-grid">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="date-grid" id="dateGrid"></div>
+        </div>
+        <button class="primary-btn full" data-next id="dateNext" disabled>Continue</button>
+      </article>
+
+      <article class="screen" data-screen="3">
+        <p class="eyebrow">choose the vibe</p>
+        <h2>What should we do?</h2>
+        <p class="subtitle">All options are based in Orlando/Soweto or close enough for a simple local date.</p>
+        <div class="choice-grid" id="activityChoices">
+          <button data-value="Vilakazi Street walk" data-area="Orlando West" data-note="Walk Vilakazi Street, take pictures, visit Mandela House area and enjoy the street vibe." data-map="https://www.google.com/maps/search/?api=1&query=Vilakazi+Street+Orlando+West+Soweto">
+            <span class="choice-emoji">🚶🏾‍♀️</span><span>Vilakazi Street walk</span><small>Orlando West</small>
+          </button>
+          <button data-value="Orlando Towers adventure" data-area="Orlando East" data-note="Start at Orlando Towers, take photos and enjoy the township landmark atmosphere." data-map="https://www.google.com/maps/search/?api=1&query=Orlando+Towers+Soweto">
+            <span class="choice-emoji">🗼</span><span>Orlando Towers</span><small>Orlando East</small>
+          </button>
+          <button data-value="Hector Pieterson Museum date" data-area="Orlando West" data-note="A calm history date near Vilakazi Street and the Hector Pieterson Memorial area." data-map="https://www.google.com/maps/search/?api=1&query=Hector+Pieterson+Museum+Orlando+West+Soweto">
+            <span class="choice-emoji">🏛️</span><span>Hector Pieterson Museum</span><small>Orlando West</small>
+          </button>
+          <button data-value="Lebo's bicycle or tuk-tuk tour" data-area="Orlando West" data-note="Do a guided bicycle or tuk-tuk experience through Orlando West and Soweto." data-map="https://www.google.com/maps/search/?api=1&query=Lebo%27s+Soweto+Backpackers+Orlando+West">
+            <span class="choice-emoji">🚲</span><span>Lebo's tour</span><small>Orlando West</small>
+          </button>
+          <button data-value="Soweto Theatre show" data-area="Jabulani, Soweto" data-note="A creative date: watch a show or event at Soweto Theatre, then get food nearby." data-map="https://www.google.com/maps/search/?api=1&query=Soweto+Theatre+Jabulani+Soweto">
+            <span class="choice-emoji">🎭</span><span>Soweto Theatre</span><small>Jabulani</small>
+          </button>
+          <button data-value="Maponya Mall movie date" data-area="Klipspruit, Soweto" data-note="A relaxed movie, food and shopping date at Maponya Mall." data-map="https://www.google.com/maps/search/?api=1&query=Maponya+Mall+Soweto">
+            <span class="choice-emoji">🎬</span><span>Maponya Mall movie</span><small>Nearby Soweto</small>
+          </button>
+        </div>
+        <button class="primary-btn full" data-next id="activityNext" disabled>Next</button>
+      </article>
+
+      <article class="screen" data-screen="4">
+        <p class="eyebrow">final detail</p>
+        <h2>Where should we eat?</h2>
+        <p class="subtitle">Pick a real food spot around Orlando West, Vilakazi Street or nearby Soweto.</p>
+        <div class="choice-grid compact" id="foodChoices">
+          <button data-value="Chaf Pozi" data-area="Orlando Towers" data-note="Shisa nyama and local music vibe at the base of Orlando Towers." data-map="https://www.google.com/maps/search/?api=1&query=Chaf+Pozi+Orlando+Towers+Soweto">
+            <span class="choice-emoji">🔥</span><span>Chaf Pozi</span><small>Orlando Towers</small>
+          </button>
+          <button data-value="Sakhumzi Restaurant" data-area="Vilakazi Street" data-note="Popular African cuisine spot on Vilakazi Street in Orlando West." data-map="https://www.google.com/maps/search/?api=1&query=Sakhumzi+Restaurant+Vilakazi+Street+Soweto">
+            <span class="choice-emoji">🍛</span><span>Sakhumzi</span><small>Vilakazi Street</small>
+          </button>
+          <button data-value="Nexdor Restaurant" data-area="Vilakazi Street" data-note="Grill, balcony and sundowner-style vibe on Vilakazi Street." data-map="https://www.google.com/maps/search/?api=1&query=Nexdor+Restaurant+Vilakazi+Street+Soweto">
+            <span class="choice-emoji">🍹</span><span>Nexdor</span><small>Vilakazi Street</small>
+          </button>
+          <button data-value="Vuyo's Restaurant" data-area="Vilakazi Street" data-note="Modern African cuisine on Vilakazi Street in Orlando West." data-map="https://www.google.com/maps/search/?api=1&query=Vuyo%27s+Restaurant+Vilakazi+Street+Soweto">
+            <span class="choice-emoji">🍽️</span><span>Vuyo's</span><small>Orlando West</small>
+          </button>
+          <button data-value="Lebo's Outdoor Restaurant" data-area="Orlando West" data-note="Outdoor meal, braai or relaxed picnic-style meal at Lebo's community park." data-map="https://www.google.com/maps/search/?api=1&query=Lebo%27s+Soweto+Backpackers+Outdoor+Restaurant">
+            <span class="choice-emoji">🧺</span><span>Lebo's Outdoor</span><small>Orlando West</small>
+          </button>
+          <button data-value="Maponya Mall food stop" data-area="Klipspruit, Soweto" data-note="Easy mall food option after a movie or shopping date." data-map="https://www.google.com/maps/search/?api=1&query=Maponya+Mall+restaurants+Soweto">
+            <span class="choice-emoji">🍟</span><span>Maponya food</span><small>Nearby Soweto</small>
+          </button>
+        </div>
+        <button class="primary-btn full" data-next id="foodNext" disabled>Show my plan</button>
+      </article>
+
+      <article class="screen" data-screen="5">
+        <p class="eyebrow">official plan</p>
+        <h2>It’s a date.</h2>
+        <p class="subtitle">Here is the Orlando/Soweto plan you chose:</p>
+        <div class="plan-card">
+          <div><span>Date</span><strong id="summaryDate">Not selected</strong></div>
+          <div><span>Activity</span><strong id="summaryActivity">Not selected</strong></div>
+          <div><span>Activity area</span><strong id="summaryActivityArea">Not selected</strong></div>
+          <div><span>Food</span><strong id="summaryFood">Not selected</strong></div>
+          <div><span>Food area</span><strong id="summaryFoodArea">Not selected</strong></div>
+        </div>
+        <div class="plan-tip" id="summaryNote">Confirm times before going, then enjoy the date.</div>
+        <div class="button-row">
+          <button class="primary-btn" id="copyPlan">Copy plan</button>
+          <a class="ghost-btn link-btn" id="activityMap" href="#" target="_blank" rel="noopener">Activity map</a>
+          <a class="ghost-btn link-btn" id="foodMap" href="#" target="_blank" rel="noopener">Food map</a>
+          <button class="ghost-btn" id="restart">Start over</button>
+        </div>
+        <p class="tiny-note" id="copyNotice" role="status"></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
